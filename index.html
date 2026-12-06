@@ -1,581 +1,334 @@
 <!DOCTYPE html>
-<html class="no-js ss-preload" lang="en">
-
+<html lang="en">
 <head>
-    <!-- Basic Page Needs -->
-    <meta charset="utf-8">
-    <title>Gourav Shaw | Java Backend Engineer</title>
-    <meta name="description" content="Gourav Shaw is a Java backend engineer working with Java 21, Spring Boot, enterprise API modernization, security, observability, and resilient services.">
-    <meta name="author" content="Gourav Shaw">
-    <meta name="theme-color" content="#0b0e13">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gourav Shaw | Java Backend Engineer – Spring Boot, Kafka, Microservices</title>
+<meta name="description" content="Gourav Shaw is a Java Backend Engineer specializing in Spring Boot 4, Java 25, Kafka, REST API modernization and secure, resilient banking systems. Portfolio, experience and contact.">
+<meta name="keywords" content="Gourav Shaw, Java Backend Engineer, Java developer, Spring Boot, Spring Boot 4, Java 25, Java 21, Kafka, IBM MQ, REST API, Microservices, Resilience4j, Spring Batch, Redis, HashiCorp Vault, Fifth Third Bank, Altimetrik, India">
+<meta name="author" content="Gourav Shaw">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0c10">
+<link rel="canonical" href="https://gouravshaw.vercel.app/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Gourav Shaw">
+<meta property="og:title" content="Gourav Shaw | Java Backend Engineer">
+<meta property="og:description" content="Java Backend Engineer building Spring Boot 4 services, Kafka pipelines and secure banking platforms.">
+<meta property="og:url" content="https://gouravshaw.vercel.app/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gourav Shaw | Java Backend Engineer">
+<meta name="twitter:description" content="Spring Boot 4, Java 25, Kafka and secure banking backends.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Gourav Shaw",
+  "url": "https://gouravshaw.vercel.app/",
+  "email": "shawgourav62@gmail.com",
+  "jobTitle": "Java Backend Engineer",
+  "worksFor": { "@type": "Organization", "name": "Altimetrik" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Dr. Sudhir Chandra Sur Degree Engineering College" },
+  "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+  "knowsAbout": ["Java", "Spring Boot", "Kafka", "Microservices", "REST APIs", "Resilience4j", "HashiCorp Vault", "IBM MQ"],
+  "sameAs": [
+    "https://github.com/itsgourav62",
+    "https://www.linkedin.com/in/gouravshaw062"
+  ]
+}
+</script>
+<link rel="icon" href="images/download.png">
+<style>
+:root{
+  --bg:#0a0c10; --panel:#0f1218; --line:#1c222c; --text:#d7dde8; --muted:#7d8796;
+  --accent:#7ee2a8; --accent-2:#6aa9ff;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 28px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.label{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:32px;margin-bottom:28px}
+h3{font-size:19px}
+p{color:var(--muted)}
+p + p{margin-top:14px}
 
-    <!-- Mobile Specific Metas -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(10,12,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.mark{font:600 15px var(--mono);color:var(--text)}
+.mark span{color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none}
+nav a{font:13px var(--mono);color:var(--muted)}
+nav a:hover{color:var(--text);text-decoration:none}
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/vendor.css">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/portfolio-enhancements.css">
+/* hero */
+.hero{padding-top:120px;padding-bottom:96px}
+.hero .prompt{font:14px var(--mono);color:var(--muted);margin-bottom:22px}
+.hero .prompt b{color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(40px,6.2vw,68px);color:#fff;max-width:820px}
+.hero .sub{font:15px var(--mono);color:var(--accent-2);margin-top:26px}
+.hero .lead{max-width:640px;margin-top:20px;font-size:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.btn{font:14px var(--mono);padding:12px 20px;border:1px solid var(--line);border-radius:6px;color:var(--text);background:var(--panel)}
+.btn:hover{border-color:var(--accent);text-decoration:none;color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06140c}
+.btn.primary:hover{color:#06140c;opacity:.9}
 
-    <!-- Favicon -->
-    <link rel="icon" type="images" href="images/download.png">
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:72px}
+.stats div{background:var(--panel);padding:24px}
+.stats strong{display:block;font:600 28px var(--mono);color:#fff}
+.stats span{font-size:13px;color:var(--muted)}
 
+/* about */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+.about-meta{font:14px/2 var(--mono);color:var(--muted)}
+.about-meta b{color:var(--text);font-weight:500}
+
+/* skills */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.skill-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+.skill-card h3{font:500 13px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font:13px var(--mono);color:var(--text);border:1px solid var(--line);padding:5px 10px;border-radius:5px}
+
+/* timeline */
+.job{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:36px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.job .when{font:13px var(--mono);color:var(--muted)}
+.job .co{font:600 15px var(--mono);color:#fff;margin-bottom:6px}
+.job .role{color:var(--text);font-weight:500;margin-bottom:14px}
+.job ul{list-style:none;display:grid;gap:10px}
+.job li{color:var(--muted);padding-left:20px;position:relative}
+.job li::before{content:"›";position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;transition:border-color .2s}
+.card:hover{border-color:#2a3342}
+.card .tag{font:12px var(--mono);color:var(--accent-2);margin-bottom:12px}
+.card h3{margin-bottom:12px}
+.card p{font-size:15px;margin-bottom:18px}
+.card .chips span{font-size:12px}
+
+/* code block */
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;font:13px/1.7 var(--mono);color:var(--muted);overflow:auto;margin-top:28px}
+.code-caption{font:13px var(--mono);color:var(--muted);margin-top:28px}
+pre .k{color:#c792ea}pre .t{color:#7ee2a8}pre .s{color:#e6b673}
+
+/* contact */
+.contact h2{font-size:40px;color:#fff}
+.contact a.mail{font:clamp(16px,2.4vw,22px) var(--mono);color:var(--accent);display:inline-block;margin:10px 0 28px}
+.links{display:flex;gap:24px;flex-wrap:wrap;font:14px var(--mono)}
+
+footer{border-top:1px solid var(--line);padding:28px 0;font:13px var(--mono);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:820px){
+  header .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:10px;padding-top:14px;padding-bottom:14px}
+  nav{width:100%;overflow-x:auto}
+  nav ul{gap:16px;white-space:nowrap}
+  .hero{padding-top:72px;padding-bottom:64px}
+  h2{font-size:26px}
+  .btns .btn{flex:1;text-align:center}
+  .contact h2{font-size:30px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.skills,.projects{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:12px}
+  section{padding:72px 0}
+}
+</style>
 </head>
+<body>
 
-<body id="top">
+<header>
+  <div class="wrap" role="navigation" aria-label="Main">
+    <a class="mark" href="#top">gs<span>.</span>dev</a>
+    <nav>
+      <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
+<main id="top">
 
-    <!-- Branded intro loader: overlays the existing landing page, then fades away. -->
-    <div id="preloader" role="status" aria-label="Loading Gourav Shaw's portfolio">
-        <div class="gs-intro-loader">
-            <div class="gs-intro-loader__topline">
-                <span class="gs-intro-loader__monogram">GS<span>.</span></span>
-                <span class="gs-intro-loader__edition">ENGINEERING PORTFOLIO <span> / 2026</span></span>
-            </div>
-
-            <div class="gs-intro-loader__main">
-                <p class="gs-intro-loader__eyebrow">WELCOME TO THE WORKSPACE</p>
-                <h2 class="gs-intro-loader__name">GOURAV SHAW<span class="gs-intro-loader__cursor">_</span></h2>
-                <p class="gs-intro-loader__tagline">Building reliable systems. Solving complex problems.</p>
-            </div>
-
-            <div class="gs-intro-loader__bottomline">
-                <div class="gs-intro-loader__track" aria-hidden="true"><div id="loader"></div></div>
-                <div class="gs-intro-loader__status"><span>INITIALIZING PORTFOLIO</span><span>READY SOON</span></div>
-            </div>
-        </div>
+  <div class="wrap hero">
+    <p class="prompt"><b>~/gourav</b> $ whoami</p>
+    <h1>Gourav Shaw, Java Backend Engineer building secure, resilient Spring Boot services for banking.</h1>
+    <p class="sub">Java 25 · Spring Boot 4 · Kafka · REST · Resilience4j</p>
+    <p class="lead">Two-plus years at Altimetrik, working on Fifth Third Bank's credit card and authentication platforms. I modernize legacy systems, build event-driven workflows, and keep the test suite honest.</p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn" href="https://drive.google.com/file/d/1Rfqzdl6BHEuHBN1gVcUDr6Ud6U77mhlk/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV ↗</a>
     </div>
 
+    <div class="stats">
+      <div><strong>72</strong><span>endpoints modernized</span></div>
+      <div><strong>4,000+</strong><span>JUnit and Mockito tests</span></div>
+      <div><strong>~90%</strong><span>command-layer coverage</span></div>
+      <div><strong>64+</strong><span>downstream integrations</span></div>
+    </div>
+  </div>
 
-    <!-- # page wrap
-    ================================================== -->
-    <div class="s-pagewrap">
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <p class="label">01 / about</p>
+        <h2>Backend work, done carefully.</h2>
+        <p>I work on enterprise banking systems where correctness and security matter more than novelty. My recent work spans Java 8 to Java 25 and Spring MVC to Spring Boot 4 migrations, SOAP to REST conversions, and Kafka-backed asynchronous flows alongside REST APIs.</p>
+        <p>I also merged a fix into Spring AMQP, and I'm contributing to an internal AI-assisted dependency remediation tool for legacy applications.</p>
+      </div>
+      <div class="about-meta">
+        <b>location</b>   India<br>
+        <b>open to</b>    remote &amp; relocation<br>
+        <b>degree</b>     B.Tech CSE, 2024<br>
+        <b>cgpa</b>       8.71 / 10<br>
+        <b>email</b>      shawgourav62@gmail.com
+      </div>
+    </div>
+  </section>
 
-        <div class="circles">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
+  <section id="skills">
+    <div class="wrap">
+      <p class="label">02 / stack</p>
+      <h2>Tools I use daily.</h2>
+      <div class="skills">
+        <div class="skill-card"><h3>Languages</h3><div class="chips"><span>Java 25</span><span>Java 21</span><span>Java 8</span><span>SQL</span></div></div>
+        <div class="skill-card"><h3>Backend</h3><div class="chips"><span>Spring Boot</span><span>Spring MVC</span><span>Spring Security</span><span>Spring Batch</span><span>Spring Data JPA</span><span>Hibernate</span><span>REST</span><span>SOAP</span><span>JDBC</span></div></div>
+        <div class="skill-card"><h3>Messaging &amp; storage</h3><div class="chips"><span>Apache Kafka</span><span>IBM MQ</span><span>ActiveMQ</span><span>JMS</span><span>Redis</span><span>DB2</span><span>MySQL</span><span>AWS S3</span></div></div>
+        <div class="skill-card"><h3>Security &amp; resilience</h3><div class="chips"><span>OAuth</span><span>Okta</span><span>LDAP</span><span>HashiCorp Vault</span><span>SSL/TLS</span><span>Resilience4j</span></div></div>
+        <div class="skill-card"><h3>Testing &amp; tooling</h3><div class="chips"><span>JUnit</span><span>Mockito</span><span>SonarQube</span><span>SoapUI</span><span>Docker</span><span>Jenkins</span><span>OpenShift</span><span>Gradle</span><span>JFrog</span><span>Git</span><span>Splunk</span><span>Dynatrace</span></div></div>
+        <div class="skill-card"><h3>AI tooling</h3><div class="chips"><span>GitHub Copilot</span><span>OpenCode</span><span>Agent configuration</span><span>Prompt engineering</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="label">03 / experience</p>
+      <h2>Where I've worked.</h2>
+
+      <div class="job">
+        <div class="when">Dec 2024 – Present<br>Altimetrik<br>Client: Fifth Third Bank</div>
+        <div>
+          <div class="co">Engineer, Product and Platform Engineering</div>
+          <div class="role">Oct 2026 – Present</div>
+          <ul>
+            <li>Implemented Kafka producers and consumers to support asynchronous processing alongside REST API workflows.</li>
+            <li>Fixed a logging bug where reused threads leaked stale MDC values across requests; added a filter that resets MDC on every call, covering all 72 endpoints.</li>
+            <li>Fixed the Remove Authorized User API returning HTTP 200 when the account relationship removal had failed.</li>
+            <li>Resolved non-production IBM MQ SSL failures by moving certificate material from a JKS into HashiCorp Vault.</li>
+            <li>Delivered SAST/SCA remediation to production.</li>
+            <li>Contributing to an internal AI-assisted SCA remediation tool built on OpenCode for vulnerable dependencies in legacy apps.</li>
+          </ul>
         </div>
-
-
-        <!-- ## site header 
-        ================================================== -->
-        <header class="s-header">
-
-            <div class="header-mobile">
-                <a class="mobile-menu-toggle" href=""><span>Menu</span></a>
-            </div>
-
-            <div class="row wide main-nav-wrap">
-                <nav class="column lg-12 main-nav">
-                        <ul>
-                            <li class="current"><a href="#intro" class="smoothscroll">Intro</a></li>
-                            <li><a href="#impact" class="smoothscroll">Impact</a></li>
-                            <li><a href="#about" class="smoothscroll">About</a></li>
-                            <li><a href="#skills" class="smoothscroll">Skills</a></li>
-                            <li><a href="#background" class="smoothscroll">Experience</a></li>
-                            <li><a href="#works" class="smoothscroll">Engineering</a></li>
-                            <li><a href="#contact" class="smoothscroll">Contact</a></li>
-                        </ul>
-                </nav>
-            </div>
-
-        </header> <!-- end s-header -->
-
-
-        <!-- ## main content
-        ==================================================- -->
-        <main class="s-content">
-
-
-            <!-- ### intro
-            ================================================== -->
-            <section id="intro" class="s-intro target-section">
-
-                <div class="row intro-content wide">
-
-                    <div class="column">
-                        <div class="text-pretitle with-line" data-animate-el style="animation-delay:0.12s;">
-                            Engineer – Product and Platform Engineering | Java Backend
-                        </div>
-
-                        <h1 class="text-huge-title" data-animate-el style="animation-delay:0.22s;">
-                            Designing and shipping robust, secure backend platforms<br>
-                            for regulated finance.
-                        </h1>
-
-                        <p class="intro-sub" data-animate-el style="animation-delay:0.34s;">
-                            Java 21 • Spring Boot 4 • API Modernization • Security • Resilience
-                        </p>
-
-                        <div class="intro-ctas" data-animate-el style="animation-delay:0.46s; margin-top:1.6rem;">
-                            <a href="#contact" class="btn btn--medium">Say Hello</a>
-                            <a href="https://drive.google.com/file/d/1Rfqzdl6BHEuHBN1gVcUDr6Ud6U77mhlk/view?usp=sharing"
-                                class="btn btn--medium" target="_blank" rel="noopener noreferrer"
-                                style="margin-left:12px;">Download CV</a>
-                        </div>
-                    </div>
-
-                    <ul class="intro-social">
-                        <li><a href="https://www.linkedin.com/in/gouravshaw062" target="_blank"
-                                rel="noopener noreferrer">LinkedIn</a></li>
-                        <li><a href="https://github.com/itsgourav62" target="_blank"
-                                rel="noopener noreferrer">GitHub</a></li>
-
-                    </ul>
-
-
-                </div> <!-- end intro content -->
-
-                <a href="#about" class="intro-scrolldown smoothscroll">
-                    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                        fill-rule="evenodd" clip-rule="evenodd">
-                        <path
-                            d="M11 21.883l-6.235-7.527-.765.644 7.521 9 7.479-9-.764-.645-6.236 7.529v-21.884h-1v21.883z" />
-                    </svg>
-                </a>
-
-            </section> <!-- end s-intro -->
-
-            <!-- Engineering impact: resume-backed metrics -->
-            <section id="impact" class="s-about target-section gs-impact" aria-labelledby="impact-title">
-                <div class="row wide gs-impact__intro" data-animate-block>
-                    <div class="column lg-12">
-                        <p class="gs-eyebrow" data-animate-el>ENGINEERING AT A GLANCE</p>
-                        <h2 id="impact-title" class="gs-section-title" data-animate-el>Experience measured in systems, reliability, and delivery.</h2>
-                        <p class="gs-section-copy" data-animate-el>Selected scale indicators from my enterprise banking modernization and automated testing work.</p>
-                    </div>
-                </div>
-                <div class="row wide gs-impact-grid" data-animate-block>
-                    <div class="column gs-impact-stat" data-animate-el>
-                        <span class="gs-impact-stat__value">72</span>
-                        <span class="gs-impact-stat__label">API endpoints in the credit-card platform</span>
-                    </div>
-                    <div class="column gs-impact-stat" data-animate-el>
-                        <span class="gs-impact-stat__value">64+</span>
-                        <span class="gs-impact-stat__label">Gateway/service implementations worked end-to-end</span>
-                    </div>
-                    <div class="column gs-impact-stat" data-animate-el>
-                        <span class="gs-impact-stat__value">4,000+</span>
-                        <span class="gs-impact-stat__label">JUnit test cases across the testing effort</span>
-                    </div>
-                    <div class="column gs-impact-stat" data-animate-el>
-                        <span class="gs-impact-stat__value">~90%</span>
-                        <span class="gs-impact-stat__label">Unit-test coverage reported for the command layer</span>
-                    </div>
-                    <div class="column gs-impact-stat" data-animate-el>
-                        <span class="gs-impact-stat__value">ALL</span>
-                        <span class="gs-impact-stat__label">Identified SCA vulnerabilities resolved in the Credit Card application</span>
-                    </div>
-                    <div class="column gs-impact-stat" data-animate-el>
-                        <span class="gs-impact-stat__value">~50</span>
-                        <span class="gs-impact-stat__label">SCA vulnerabilities resolved in the OptOut application</span>
-                    </div>
-                </div>
-                <p class="gs-impact-note">Platform scale and testing figures reflect the broader engineering effort. Security-remediation figures reflect the latest project updates.</p>
-            </section>
-
-
-
-            <!-- ### about
-            ================================================== -->
-            <section id="about" class="s-about target-section">
-
-                <div class="row about-info wide" data-animate-block>
-                    <!-- Text Column: full-width layout without a portrait -->
-                    <div class="column lg-12">
-                        <div class="about-info__text">
-
-                            <h2 class="text-pretitle with-line" data-animate-el>
-                                About
-                            </h2>
-                            <p class="attention-getter" data-animate-el>
-                                I’m an Engineer – Product and Platform Engineering at Altimetrik, working on enterprise banking applications for Fifth Third Bank. My work spans Java 8-to-21 modernization, Spring Boot services, REST/SOAP integrations, resilient service flows, secure backend components, observability, and automated testing. I enjoy tracing complex production behavior, understanding legacy workflows, and turning that understanding into maintainable backend solutions.
-                            </p>
-                            <a href="https://drive.google.com/file/d/1Rfqzdl6BHEuHBN1gVcUDr6Ud6U77mhlk/view?usp=sharing"
-                                class="btn btn--medium" data-animate-el target="_blank"
-                                rel="noopener noreferrer">
-                                Download CV
-                            </a>
-
-                        </div>
-                    </div>
-                </div>
-                <!-- about-info -->
-
-                <div id="skills" class="row about-skills gs-skills" data-animate-block>
-                    <div class="column lg-12">
-                        <p class="gs-eyebrow" data-animate-el>TECHNICAL TOOLKIT</p>
-                        <h2 class="text-pretitle" data-animate-el>Skills</h2>
-                    </div>
-                    <div class="column lg-4 md-12 gs-skill-group" data-animate-el>
-                        <h4 class="h6">Backend Engineering</h4>
-                        <p>Java 21, Spring Boot 4, Spring MVC, REST APIs, SOAP/WSDL, JDBC, JMS, JPA, Hibernate</p>
-                    </div>
-                    <div class="column lg-4 md-12 gs-skill-group" data-animate-el>
-                        <h4 class="h6">Security & Integration</h4>
-                        <p>OAuth 2.0, Okta, LDAP, RSA encryption/decryption, HashiCorp Vault, secure coding</p>
-                    </div>
-                    <div class="column lg-4 md-12 gs-skill-group" data-animate-el>
-                        <h4 class="h6">Reliability & Observability</h4>
-                        <p>Resilience4j, Spring AOP, MDC logging, correlation IDs, Splunk, Dynatrace</p>
-                    </div>
-                    <div class="column lg-4 md-12 gs-skill-group" data-animate-el>
-                        <h4 class="h6">Testing & Quality</h4>
-                        <p>JUnit, Mockito, SoapUI, SonarQube, SAST/SCA remediation</p>
-                    </div>
-                    <div class="column lg-4 md-12 gs-skill-group" data-animate-el>
-                        <h4 class="h6">DevOps & Data</h4>
-                        <p>Gradle, Jenkins, Docker, Red Hat OpenShift, JFrog Artifactory, IBM DB2, MySQL</p>
-                    </div>
-                    <div class="column lg-4 md-12 gs-skill-group" data-animate-el>
-                        <h4 class="h6">Additional Experience</h4>
-                        <p>Angular, TypeScript, JavaScript, HTML/CSS, Git, GitHub, Agile/Scrum</p>
-                    </div>
-                </div> <!-- end about-skills -->
-
-                <div class="row about-timelines" data-animate-block>
-
-                    <!-- BACKGROUND SECTION -->
-                    <div id="background" class="column lg-12">
-                        <h2 class="text-pretitle" data-animate-el>
-                            Background
-                        </h2>
-
-                        <div class="timeline" data-animate-el>
-
-                            <div class="timeline__block">
-                                <div class="timeline__bullet"></div>
-                                <div class="timeline__header">
-                                    <h4 class="timeline__title">Engineer – Product and Platform Engineering</h4>
-                                    <h5 class="timeline__meta">Altimetrik · Enterprise banking client</h5>
-                                    <p class="timeline__timeframe">Oct 2026 – Present</p>
-                                </div>
-                                <div class="timeline__desc">
-                                    <p>Contributing to modernization of enterprise banking applications from legacy Java architecture to Java 21 and Spring Boot 4, including backend APIs, business logic, integration processing, testing, and deployment support.</p>
-                                    <p>Reworked command flows into gateway/service layers, processed SOAP requests and responses, replaced tightly coupled Hystrix flows with Resilience4j circuit breakers and fallbacks, and implemented reusable exception-handling and observability improvements.</p>
-                                    <p>Implemented RSA encryption/decryption utilities with HashiCorp Vault, contributed to 4,000+ JUnit test cases and ~90% unit-test coverage in the relevant layer, and supported Jenkins, Gradle, Docker, and OpenShift delivery workflows.</p>
-                                    <p>Security remediation across applications: resolved all identified SCA vulnerabilities in the Credit Card application and approximately 50 SCA vulnerabilities in the OptOut application.</p>
-                                    <p>For CSA Auth, worked on MQ connectivity by gathering cipher-suite and SSL-certificate details needed to establish an active JMS connection for publishing OTP messages through the Alerts Engine.</p>
-                                </div>
-                            </div>
-
-                            <div class="timeline__block">
-                                <div class="timeline__bullet"></div>
-                                <div class="timeline__header">
-                                    <h4 class="timeline__title">Associate Engineer – Product and Platform Engineering</h4>
-                                    <h5 class="timeline__meta">Altimetrik (formerly SLK Software) · Enterprise banking client</h5>
-                                    <p class="timeline__timeframe">Dec 2025 – Sep 2026</p>
-                                </div>
-                                <div class="timeline__desc">
-                                    <p>Contributed to Java and Spring Boot modernization, backend API integrations, automated testing, security remediation, and reliability improvements for enterprise banking applications.</p>
-                                </div>
-                            </div>
-
-                            <div class="timeline__block">
-                                <div class="timeline__bullet"></div>
-                                <div class="timeline__header">
-                                    <h4 class="timeline__title">Software Engineer Trainee</h4>
-                                    <h5 class="timeline__meta">SLK Software · Enterprise banking client</h5>
-                                    <p class="timeline__timeframe">Dec 2024 – Nov 2025</p>
-                                </div>
-                                <div class="timeline__desc">
-                                    <p>Contributed to Java and Spring backend components, API enhancements, SOAP/REST integration workflows, unit testing, defect resolution, and CI/CD support for enterprise banking applications.</p>
-                                </div>
-                            </div>
-
-
-                        </div> <!-- end timeline -->
-                    </div>
-
-                    <!-- EDUCATION SECTION -->
-                    <div class="column lg-12">
-                        <h2 class="text-pretitle" data-animate-el>
-                            Education
-                        </h2>
-
-                        <div class="timeline" data-animate-el>
-
-                            <div class="timeline__block">
-                                <div class="timeline__bullet"></div>
-                                <div class="timeline__header">
-                                    <h4 class="timeline__title">Bachelor of Technology (B.Tech) in Computer Science & Engineering</h4>
-                                    <h5 class="timeline__meta">Dr. Sudhir Chandra Sur Institute of Technology & Sports Complex</h5>
-                                    <p class="timeline__timeframe">2020 – 2024 | CGPA: 8.71</p>
-                                </div>
-                                <div class="timeline__desc">
-                                    <p>Graduated with a CGPA of 8.71. Gained experience in full-stack development, DBMS, operating systems, and machine learning. Built several academic and personal projects.</p>
-                                </div>
-                            </div>
-
-                            <div class="timeline__block">
-                                <div class="timeline__bullet"></div>
-                                <div class="timeline__header">
-                                    <h4 class="timeline__title">Purushottam Bhagchandka Academic School</h4>
-                                    <h5 class="timeline__meta">ISC – Class XII</h5>
-                                    <p class="timeline__timeframe">2017 – 2019</p>
-                                </div>
-                                <div class="timeline__desc">
-                                    <p>Completed ISC Board exams with core focus on Physics, Chemistry, Mathematics, and
-                                        Computer Science.</p>
-                                </div>
-                            </div>
-
-                            <div class="timeline__block">
-                                <div class="timeline__bullet"></div>
-                                <div class="timeline__header">
-                                    <h4 class="timeline__title">Purushottam Bhagchandka Academic School</h4>
-                                    <h5 class="timeline__meta">ICSE – Class X</h5>
-                                    <p class="timeline__timeframe">2006 – 2017</p>
-                                </div>
-                                <div class="timeline__desc">
-                                    <p>Completed foundational schooling under the ICSE board with early exposure to
-                                        programming and logical thinking.</p>
-                                </div>
-                            </div>
-
-                        </div> <!-- end timeline -->
-                    </div>
-
-                </div> <!-- end about-timelines -->
-
-
-            </section> <!-- end s-about -->
-
-
-            <!-- ### selected engineering work
-            ================================================== -->
-            <section id="works" class="s-works target-section gs-works">
-                <div class="row wide gs-works-heading" data-animate-block>
-                    <div class="column lg-12">
-                        <p class="gs-eyebrow" data-animate-el>SELECTED ENGINEERING WORK</p>
-                        <h2 class="gs-section-title" data-animate-el>Complex systems. Practical engineering.</h2>
-                        <p class="gs-section-copy" data-animate-el>Enterprise modernization work first, then a small selection of personal projects that show how I build.</p>
-                    </div>
-                </div>
-
-                <div id="case-studies" class="row wide gs-case-study-grid" data-animate-block>
-                    <article class="column lg-12 gs-case-study gs-case-study--featured" data-animate-el>
-                        <div class="gs-case-study__topline">
-                            <span class="gs-case-study__index">CASE STUDY 01</span>
-                            <span class="gs-case-study__kind">ENTERPRISE BACKEND MODERNIZATION</span>
-                        </div>
-                        <h3 class="gs-case-study__title">Credit Card Platform Modernization</h3>
-                        <p class="gs-case-study__lede">Contributed to modernizing a 72-endpoint enterprise credit-card platform, moving legacy Java components toward Java 21 and Spring Boot 4 while preserving established business workflows.</p>
-
-                        <div class="gs-architecture" aria-label="Illustrative backend architecture">
-                            <div class="gs-architecture__node"><span class="gs-architecture__node-label">INTERFACES</span><strong>REST APIs / SOAP</strong></div>
-                            <span class="gs-architecture__connector" aria-hidden="true">→</span>
-                            <div class="gs-architecture__node gs-architecture__node--primary"><span class="gs-architecture__node-label">SERVICE LAYER</span><strong>Java 21 · Spring Boot 4</strong></div>
-                            <span class="gs-architecture__connector" aria-hidden="true">→</span>
-                            <div class="gs-architecture__node"><span class="gs-architecture__node-label">INTEGRATION</span><strong>JDBC · JMS · DB2</strong></div>
-                        </div>
-                        <div class="gs-case-study__columns">
-                            <div>
-                                <h4>What I worked on</h4>
-                                <ul>
-                                    <li>Gateway/service implementations across 64+ integrations, including REST flows and SOAP request/response processing.</li>
-                                    <li>Migration of tightly coupled command flows and replacement of Hystrix patterns with Resilience4j circuit breakers and fallbacks.</li>
-                                    <li>Lost/Stolen, Remove Deceased, and Authorized User workflow fixes, using logs, payload analysis, and database validation.</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4>Engineering foundations</h4>
-                                <ul>
-                                    <li>Correlation IDs, MDC logging, and reusable observability improvements to trace requests and downstream calls.</li>
-                                    <li>Secure backend utilities using RSA encryption/decryption and HashiCorp Vault.</li>
-                                    <li>Resolved all identified SCA vulnerabilities in the Credit Card application.</li>
-                                    <li>JUnit/Mockito testing, quality remediation, and support for Gradle, Jenkins, Docker, and OpenShift workflows.</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="gs-tech-tags" aria-label="Technologies used">
-                            <span>Java 21</span><span>Spring Boot 4</span><span>REST / SOAP</span><span>Resilience4j</span><span>JDBC / JMS</span><span>IBM DB2</span><span>Splunk</span>
-                        </div>
-                        <p class="gs-case-study__disclaimer">Public summary of my contributions; internal architecture, source code, and proprietary system identifiers are intentionally omitted.</p>
-                    </article>
-
-                    <article class="column lg-6 gs-case-study" data-animate-el>
-                        <div class="gs-case-study__topline">
-                            <span class="gs-case-study__index">CASE STUDY 02</span>
-                            <span class="gs-case-study__kind">AUTHENTICATION MODERNIZATION</span>
-                        </div>
-                        <h3 class="gs-case-study__title">Transaction Authentication Modernization</h3>
-                        <p class="gs-case-study__lede">Contributing to a lift-and-shift modernization of an OTP-based transaction-authentication application from Spring MVC/REST toward Spring Boot, with an emphasis on preserving behavior while decoupling legacy modules.</p>
-                        <div class="gs-case-study__mini-points">
-                            <p><strong>Modernization:</strong> incremental migration with minimal functional changes.</p>
-                            <p><strong>Security:</strong> HashiCorp Vault integration for secrets/configuration.</p>
-                            <p><strong>MQ / JMS connectivity:</strong> worked on collecting cipher-suite and SSL-certificate details to establish an active JMS connection.</p>
-                            <p><strong>OTP delivery:</strong> the connection supports publishing OTP messages through the Alerts Engine.</p>
-                            <p><strong>Delivery:</strong> support for deployment to Red Hat OpenShift.</p>
-                        </div>
-                        <div class="gs-tech-tags"><span>Spring MVC</span><span>Spring Boot</span><span>MQ / JMS</span><span>Cipher Suite</span><span>SSL Certificate</span><span>Vault</span><span>OpenShift</span></div>
-                    </article>
-
-                    <article class="column lg-6 gs-case-study" data-animate-el>
-                        <div class="gs-case-study__topline">
-                            <span class="gs-case-study__index">CASE STUDY 03</span>
-                            <span class="gs-case-study__kind">APPLICATION SECURITY</span>
-                        </div>
-                        <h3 class="gs-case-study__title">OptOut Application — SCA Remediation</h3>
-                        <p class="gs-case-study__lede">Owned security-remediation work in the OptOut application, resolving approximately 50 identified Software Composition Analysis (SCA) vulnerabilities.</p>
-                        <div class="gs-case-study__mini-points">
-                            <p><strong>Remediation:</strong> resolved approximately 50 identified SCA vulnerabilities.</p>
-                            <p><strong>Focus:</strong> improving the application's dependency-security posture as part of ongoing maintenance.</p>
-                        </div>
-                        <div class="gs-tech-tags"><span>SCA Remediation</span><span>Dependency Security</span><span>Backend Maintenance</span></div>
-                    </article>
-
-                    <article class="column lg-6 gs-case-study gs-case-study--principles" data-animate-el>
-                        <div class="gs-case-study__topline">
-                            <span class="gs-case-study__index">ENGINEERING PRACTICE</span>
-                            <span class="gs-case-study__kind">CROSS-APPLICATION IMPROVEMENTS</span>
-                        </div>
-                        <h3 class="gs-case-study__title">Make production behavior easier to understand.</h3>
-                        <p class="gs-case-study__lede">Reusable improvements adopted across 10+ applications focused on reducing ambiguity during deployment checks and incident investigation.</p>
-                        <div class="gs-case-study__mini-points">
-                            <p><strong>Version visibility:</strong> dynamic artifact versioning exposed through Swagger/OpenAPI.</p>
-                            <p><strong>Request tracing:</strong> MDC logging and correlation IDs to follow API requests and downstream calls.</p>
-                            <p><strong>Quality:</strong> unit testing and SonarQube remediation as part of delivery.</p>
-                        </div>
-                        <div class="gs-tech-tags"><span>Swagger / OpenAPI</span><span>MDC</span><span>Correlation IDs</span><span>JUnit</span></div>
-                    </article>
-                </div>
-
-                <div class="row wide gs-personal-heading" data-animate-block>
-                    <div class="column lg-12">
-                        <p class="gs-eyebrow" data-animate-el>PERSONAL PROJECTS</p>
-                        <h3 class="gs-personal-heading__title" data-animate-el>Smaller builds, real implementation work.</h3>
-                    </div>
-                </div>
-
-                <div class="row works-portfolio wide">
-                    <div class="column lg-12" data-animate-block>
-                        <ul class="folio-list row block-lg-one-half block-stack-on-1000 gs-project-list">
-                            <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="#modal-01" aria-haspopup="dialog">
-                                    <div class="folio-list__item-pic"><div class="gs-project-visual gs-project-visual--qwikpay" aria-hidden="true"><span class="gs-project-visual__code">PAYMENTS / API</span><strong>QWIK<span>PAY</span></strong><div class="gs-project-visual__chips"><i>JWT</i><i>REST</i><i>SPRING</i></div><div class="gs-project-visual__bars"><b></b><b></b><b></b><b></b></div></div></div>
-                                    <div class="folio-list__item-text"><div class="folio-list__item-cat">Full-stack payment application</div><div class="folio-list__item-title">QwikPay</div></div>
-                                </a>
-                                <a class="folio-list__proj-link" href="https://github.com/itsgourav62/CapstoneProject-API" title="QwikPay backend repository" aria-label="QwikPay backend repository" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span></a>
-                            </li>
-                            <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="#modal-02" aria-haspopup="dialog">
-                                    <div class="folio-list__item-pic"><div class="gs-project-visual gs-project-visual--jobhunter" aria-hidden="true"><span class="gs-project-visual__code">JOB SEARCH / CLI</span><strong>JobHunter<span>Bot</span></strong><div class="gs-project-visual__terminal"><span>$ fetch --jobs</span><span>✓ parse listings</span><span>✓ filter & schedule</span><span class="gs-terminal-cursor">_</span></div></div></div>
-                                    <div class="folio-list__item-text"><div class="folio-list__item-cat">Automation · Java</div><div class="folio-list__item-title">JobHunterBot</div></div>
-                                </a>
-                                <a class="folio-list__proj-link" href="https://github.com/itsgourav62/JobHunterBot" title="JobHunterBot repository" aria-label="JobHunterBot repository" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span></a>
-                            </li>
-                            <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="#modal-03" aria-haspopup="dialog">
-                                    <div class="folio-list__item-pic"><div class="gs-project-visual gs-project-visual--aesthetics" aria-hidden="true"><span class="gs-project-visual__code">CLUB MANAGEMENT</span><strong>Aesthetics<span>Club</span></strong><div class="gs-project-visual__terminal"><span>members.load()</span><span>bookings.sync()</span><span>roles.validate()</span></div></div></div>
-                                    <div class="folio-list__item-text"><div class="folio-list__item-cat">Java · JDBC · MySQL</div><div class="folio-list__item-title">AestheticsClub</div></div>
-                                </a>
-                                <a class="folio-list__proj-link" href="https://github.com/itsgourav62/AestheticsClub" title="AestheticsClub repository" aria-label="AestheticsClub repository" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span></a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Project detail panels used by the existing lightbox behavior. -->
-                    <div id="modal-01" hidden>
-                        <div class="modal-popup gs-project-modal" role="dialog" aria-modal="true">
-                            <div class="gs-project-visual gs-project-visual--qwikpay" aria-hidden="true"><span class="gs-project-visual__code">PAYMENTS / API</span><strong>QWIK<span>PAY</span></strong><div class="gs-project-visual__chips"><i>JWT</i><i>REST</i><i>SPRING</i></div><div class="gs-project-visual__bars"><b></b><b></b><b></b><b></b></div></div>
-                            <div class="modal-popup__desc"><h5>QwikPay — Full-stack Payment Application</h5><p>Built as part of a four-member team, QwikPay includes 15+ REST APIs and JWT-based authentication for digital payment workflows. My contribution focused on backend APIs and full-stack integration.</p><ul class="modal-popup__cat"><li>Java</li><li>Spring Boot</li><li>Angular</li><li>JWT</li></ul></div>
-                            <div class="gs-project-modal__links"><a href="https://github.com/itsgourav62/CapstoneProject-Frontend" class="modal-popup__details" target="_blank" rel="noopener noreferrer">Frontend repository ↗</a><a href="https://github.com/itsgourav62/CapstoneProject-API" class="modal-popup__details" target="_blank" rel="noopener noreferrer">Backend repository ↗</a></div>
-                        </div>
-                    </div>
-                    <div id="modal-02" hidden>
-                        <div class="modal-popup gs-project-modal" role="dialog" aria-modal="true">
-                            <div class="gs-project-visual gs-project-visual--jobhunter" aria-hidden="true"><span class="gs-project-visual__code">JOB SEARCH / CLI</span><strong>JobHunter<span>Bot</span></strong><div class="gs-project-visual__terminal"><span>$ fetch --jobs</span><span>✓ parse listings</span><span>✓ filter & schedule</span><span class="gs-terminal-cursor">_</span></div></div>
-                            <div class="modal-popup__desc"><h5>JobHunterBot — Automated Job Search</h5><p>A modular Java application designed to aggregate, filter, and process job listings with REST API integrations and multithreaded execution, reducing repetitive manual searching.</p><ul class="modal-popup__cat"><li>Java</li><li>Spring Boot</li><li>REST APIs</li><li>Multithreading</li></ul></div>
-                            <div class="gs-project-modal__links"><a href="https://github.com/itsgourav62/JobHunterBot" class="modal-popup__details" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
-                        </div>
-                    </div>
-                    <div id="modal-03" hidden>
-                        <div class="modal-popup gs-project-modal" role="dialog" aria-modal="true">
-                            <div class="gs-project-visual gs-project-visual--aesthetics" aria-hidden="true"><span class="gs-project-visual__code">CLUB MANAGEMENT</span><strong>Aesthetics<span>Club</span></strong><div class="gs-project-visual__terminal"><span>members.load()</span><span>bookings.sync()</span><span>roles.validate()</span></div></div>
-                            <div class="modal-popup__desc"><h5>AestheticsClub</h5><p>A Java terminal application for sports-club facilities, bookings, and membership administration. It uses JDBC/MySQL, role-based flows, multithreading, custom exceptions, and JUnit tests.</p><ul class="modal-popup__cat"><li>Java</li><li>JDBC</li><li>MySQL</li><li>JUnit</li></ul></div>
-                            <div class="gs-project-modal__links"><a href="https://github.com/itsgourav62/AestheticsClub" class="modal-popup__details" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
-                        </div>
-                    </div>
-                </div>
-            </section> <!-- end works -->
-
-
-    <!-- ### contact
-            ================================================== -->
-    <section id="contact" class="s-contact target-section">
-
-        <div class="row contact-top">
-            <div class="column lg-12">
-                <h2 class="text-pretitle">Let's Connect</h2>
-
-                <p class="h1">I’m open to Java backend opportunities where I can work on reliable services, thoughtful modernization, and production-grade engineering.</p>
-
-            </div>
-        </div> <!-- end contact-top -->
-
-        <!-- Scoped styles + anchored go-top visible only inside the Contact section -->
-        <style>
-            .s-contact { position: relative; }
-            .s-contact .go-top-fixed { position: absolute; right:2rem; bottom:1.6rem; left:auto; z-index:60; }
-        </style>
-
-        <a href="#top" class="go-top-fixed smoothscroll" aria-label="Back to top">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" width="24" height="24" style="transform:rotate(180deg);">
-                <path d="M11 21.883l-6.235-7.527-.765.644 7.521 9 7.479-9-.764-.645-6.236 7.529v-21.884h-1v21.883z" fill="white" />
-            </svg>
-        </a>
-
-        <div class="row contact-bottom">
-            <div class="column lg-3 md-5 tab-6 stack-on-550 contact-block">
-                <h3 class="text-pretitle">Reach me at</h3>
-                <p class="contact-links">
-                    <a href="mailto:shawgourav62@gmail.com" class="mailtoui">shawgourav62@gmail.com</a> <br>
-                </p>
-            </div>
-            <div class="column lg-4 md-5 tab-6 stack-on-550 contact-block">
-                <h3 class="text-pretitle">Social</h3>
-                <ul class="contact-social">
-                    <li><a href="https://www.linkedin.com/in/gouravshaw062" target="_blank"
-                            rel="noopener noreferrer">LinkedIn</a></li>
-                    <li><a href="https://github.com/itsgourav62" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    </li>
-                </ul>
-            </div>
-            <div class="column lg-4 md-12 contact-block">
-                <a href="mailto:shawgourav62@gmail.com" class="mailtoui btn btn--medium u-fullwidth contact-btn">Say Hello.</a>
-            </div>
-        </div> <!-- end contact-bottom -->
-
-    </section> <!-- end contact -->
-
-    </main> <!-- end s-content -->
-
-
-    <!-- ## footer
-        ================================================== -->
-    <footer class="s-footer">
-
-        <div class="row">
-            <div class="column ss-copyright">
-                <span>©2026 Gourav Shaw</span>
-            </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Dec 2025 – Sep 2026</div>
+        <div>
+          <div class="co">Associate Engineer, Product and Platform Engineering</div>
+          <ul>
+            <li>Developed 4,000+ JUnit and Mockito tests, reaching ~90% command-layer coverage.</li>
+            <li>Resolved ~150 SonarQube code-quality findings.</li>
+            <li>Built reusable artifact-versioning and correlation-ID tracing, adopted across 10 enterprise applications.</li>
+          </ul>
         </div>
+      </div>
 
-    </footer> <!-- end s-footer -->
+      <div class="job">
+        <div class="when">Dec 2024 – Nov 2025</div>
+        <div>
+          <div class="co">Software Engineer Trainee</div>
+          <ul>
+            <li>Backend development on enterprise applications.</li>
+            <li>Led a four-member team building QwikPay, a bill-payment application.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    </div> <!-- end -s-pagewrap -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="label">04 / engineering</p>
+      <h2>Selected work.</h2>
+      <div class="projects">
+        <div class="card">
+          <div class="tag">Fifth Third Bank · Credit Card</div>
+          <h3>Credit card platform modernization</h3>
+          <p>Moved 72 endpoints from Java 8, Spring MVC and Hystrix to Java 25 and Spring Boot 4. Migrated SOAP integrations to REST and DB2/JDBI access to JDBC. Covered 64+ downstream integrations including TSYS, ECIF and RAFT.</p>
+          <div class="chips"><span>Java 25</span><span>Spring Boot 4</span><span>REST</span><span>JDBC</span><span>Resilience4j</span></div>
+        </div>
+        <div class="card">
+          <div class="tag">Billing · Batch</div>
+          <h3>Automated statement generation</h3>
+          <p>Billing-cycle processing with Spring Batch, PDF generation, and AWS S3-based storage and retrieval for statements.</p>
+          <div class="chips"><span>Spring Batch</span><span>AWS S3</span><span>PDF</span></div>
+        </div>
+        <div class="card">
+          <div class="tag">Auth · Platform</div>
+          <h3>CSA authentication modernization</h3>
+          <p>Moved Java 8 MVC/REST auth services to Spring Boot 4, and build management from Ivy/Ant to Gradle with JFrog. Worked on IBM MQ SSL for the Alerts Engine.</p>
+          <div class="chips"><span>Spring Boot 4</span><span>Gradle</span><span>Vault</span><span>OpenShift</span></div>
+        </div>
+        <div class="card">
+          <div class="tag">Sessions · PoC</div>
+          <h3>Redis session management</h3>
+          <p>RedisTemplate-based proof of concept with session expiry and invalidation on logout or tab closure.</p>
+          <div class="chips"><span>Spring Boot</span><span>Redis</span></div>
+        </div>
+      </div>
 
-    <!-- Java Script
-    ================================================== -->
-    <script src="js/plugins.js"></script>
-    <script src="js/main.js"></script>
+      <p class="code-caption">// simplified illustration of the MDC-reset filter</p>
+<pre><span class="k">@Override</span>
+<span class="k">public void</span> <span class="t">doFilter</span>(ServletRequest req, ServletResponse res, FilterChain chain)
+        <span class="k">throws</span> IOException, ServletException {
+    <span class="k">try</span> {
+        <span class="s">MDC.clear();</span>        <span style="color:#4a5363">// no stale context from earlier requests</span>
+        chain.doFilter(req, res);
+    } <span class="k">finally</span> {
+        <span class="s">MDC.clear();</span>        <span style="color:#4a5363">// and nothing left behind after this one</span>
+    }
+}</pre>
+    </div>
+  </section>
 
-    <!-- fixed anchor removed from page bottom; now scoped inside Contact section -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="label">05 / contact</p>
+      <h2>Let's build something solid.</h2>
+      <p>Open to backend roles, remote or relocation.</p>
+      <a class="mail" href="mailto:shawgourav62@gmail.com">shawgourav62@gmail.com</a>
+      <div class="links">
+        <a href="https://github.com/itsgourav62" target="_blank" rel="noopener noreferrer">github ↗</a>
+        <a href="https://www.linkedin.com/in/gouravshaw062" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
+        <a href="https://gouravshaw.vercel.app" target="_blank" rel="noopener noreferrer">website ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Gourav Shaw</span>
+    <span>built with plain HTML/CSS</span>
+  </div>
+</footer>
 
 </body>
-
 </html>
